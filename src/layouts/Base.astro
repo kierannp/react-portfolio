@@ -19,9 +19,11 @@ interface Props {
   path?: string
   // Site-relative share image; defaults to the portrait.
   image?: string
+  // Open Graph type: "article" for posts.
+  type?: string
 }
 
-const { title, description, path = "/", image } = Astro.props
+const { title, description, path = "/", image, type = "website" } = Astro.props
 const metaDescription = description || site.description
 const personImage = `${site.siteUrl}${site.image}`
 const metaImage = image ? `${site.siteUrl}${image}` : personImage
@@ -68,7 +70,7 @@ const personSchema = {
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={metaDescription} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={metaImage} />
     <meta name="twitter:card" content="summary_large_image" />

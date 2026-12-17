@@ -22,6 +22,7 @@ const Navbar = () => {
             <button onClick={() => scrollTo("#work")}>Projects</button>
             <button onClick={() => scrollTo("#skills")}>Skills</button>
             <button onClick={() => scrollTo("#adventures")}>Adventures</button>
+            <a className="nav-link" href="/writing/">Writing</a>
             <button className="nav-cta" onClick={() => scrollTo("#contact")}>
               Work with me
             </button>

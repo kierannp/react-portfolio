@@ -1,0 +1,31 @@
+---
+import { render } from "astro:content"
+import Writing from "../../layouts/Writing.astro"
+import { getPosts, formatDate } from "../../lib/writing"
+
+export async function getStaticPaths() {
+  const posts = await getPosts()
+  return posts.map(post => ({ params: { slug: post.id }, props: { post } }))
+}
+
+const { post } = Astro.props
+const { Content } = await render(post)
+const { title, description, date, updated, tags, draft } = post.data
+---
+
+<Writing title={title} description={description} path={`/writing/${post.id}/`} type="article">
+  <article class="post">
+    <header class="post-header">
+      {draft && <p class="draft-banner">Draft: visible in local dev only, never published.</p>}
+      <h1>{title}</h1>
+      <p class="post-meta">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        {updated && <> &middot; updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></>}
+        {tags.length > 0 && <> &middot; {tags.join(", ")}</>}
+      </p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Writing>

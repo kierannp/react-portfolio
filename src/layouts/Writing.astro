@@ -1,0 +1,23 @@
+---
+// Shell for /writing/ pages: slim header + a readable text column.
+import Base from "./Base.astro"
+import "katex/dist/katex.min.css"
+
+const { title, description, path, type } = Astro.props
+---
+
+<Base title={title} description={description} path={path} type={type}>
+  <!-- The site loads Open Sans 400 only; posts need real bold and italic. -->
+  <link
+    slot="head"
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+  />
+  <div class="writing-page">
+    <header class="writing-header">
+      <a href="/" class="writing-home">&larr; Kieran Nehil-Puleo</a>
+      <a href="/writing/" class="writing-index-link">Writing</a>
+    </header>
+    <slot />
+  </div>
+</Base>

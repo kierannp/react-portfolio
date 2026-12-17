@@ -14,12 +14,35 @@ browser (fade-ins, "Read more", the map) are React components hydrated with
 | Path | What it is |
 | --- | --- |
 | `src/yourdata.js` | Almost all page content: text, projects, credentials, links |
-| `src/pages/` | `index.astro`, `grouper-demo.astro`, `404.astro` |
+| `src/pages/` | `index.astro`, `grouper-demo.astro`, `writing/`, `404.astro` |
+| `src/content/writing/` | Blog posts (see Writing below) |
 | `src/layouts/Base.astro` | `<head>`: title, description, canonical, Open Graph, JSON-LD |
 | `src/components/` | React sections and cards |
 | `src/styles/` | SCSS, all pulled in through `mains.scss` |
 | `public/` | Served as-is: CV, portrait, icons, manifest, robots.txt, Search Console verification file |
 | `grouper-demo/` | The Grouper demo app, hosted separately on Cloud Run (see its README) |
+
+## Writing
+
+Posts live in `src/content/writing/`, one `.md` or `.mdx` file each; the
+filename becomes the URL (`burnside.mdx` -> `/writing/burnside/`). Start with:
+
+```md
+---
+title: "Post title"
+description: "One or two sentences for the index, search results and link previews."
+date: 2026-12-16
+tags: [group theory]
+draft: true   # shown by `npm run dev` only; remove to publish
+---
+```
+
+- Maths: `$inline$` and `$$display$$` LaTeX, rendered at build time by KaTeX.
+- Code: fenced blocks with a language, highlighted at build time.
+- Interactive figures (`.mdx` only): import a React component and render it
+  with `client:visible`, e.g. `<BenzeneCounter client:visible />`. Keep them
+  in `src/components/writing/`; wrap them in `<figure className="widget">`
+  for the bordered panel style.
 
 ## Commands
 

@@ -1,0 +1,125 @@
+---
+title: "Counting molecules once: Burnside's lemma on a benzene ring"
+description: "How many molecules can you make by decorating a benzene ring? Counting labellings overcounts; group theory tells you by exactly how much."
+date: 2026-12-16
+tags: [group theory, cheminformatics, Grouper]
+draft: true
+---
+
+import BenzeneCounter from "../../components/writing/BenzeneCounter.jsx"
+
+Put a hydrogen or a substituent X on each of the six carbons of a benzene
+ring. How many different molecules can you make?
+
+Each position has two choices, so the obvious answer is $2^6 = 64$. It's
+wrong. Rotate C₆H₅X by 60° and you get the same molecule with X on a different
+carbon, but the count of 64 treats the two as distinct. The true answer is
+13, and the gap between 64 and 13 is the whole problem of molecular
+enumeration in miniature.
+
+## Labellings versus molecules
+
+Number the ring positions $0$ to $5$ and call an assignment of substituents
+to positions a *labelling*. With $k$ choices per position there are $k^6$
+labellings. Two labellings describe the same molecule if a symmetry of the
+ring carries one onto the other.
+
+A hexagon has 12 symmetries: six rotations (by $0°, 60°, \dots, 300°$) and
+six reflections (three through opposite carbons, three through opposite
+bonds). Together they form the dihedral group $D_6$. A molecule is then an
+*orbit*: the set of all labellings you can reach from one another using
+these 12 moves.
+
+So the question becomes: how many orbits does $D_6$ split the $k^6$
+labellings into?
+
+## Burnside's lemma
+
+You can't just divide $k^6$ by 12. Some labellings look the same after a
+symmetry is applied, so their orbits are smaller than 12. Benzene itself
+(all H) is unchanged by every symmetry, and its orbit has size 1.
+
+Burnside's lemma handles this by counting fixed points instead of orbits.
+For a group $G$ acting on a set $X$,
+
+$$
+|X / G| \;=\; \frac{1}{|G|} \sum_{g \in G} |X^g|,
+$$
+
+where $X^g$ is the set of labellings left unchanged by the symmetry $g$. In
+words: **the number of distinct molecules is the average number of
+labellings each symmetry fixes.**
+
+Counting fixed labellings is easy. A symmetry permutes the six positions
+into cycles, and a labelling is fixed exactly when every position in a cycle
+carries the same substituent. A symmetry with $c$ cycles fixes $k^c$
+labellings:
+
+| Symmetry | How many | Cycles | Fixed labellings |
+| --- | --- | --- | --- |
+| identity | 1 | 6 | $k^6$ |
+| rotate 60° or 300° | 2 | 1 | $k$ |
+| rotate 120° or 240° | 2 | 2 | $k^2$ |
+| rotate 180° | 1 | 3 | $k^3$ |
+| reflect through two carbons | 3 | 4 | $k^4$ |
+| reflect through two bonds | 3 | 3 | $k^3$ |
+
+Averaging over all 12,
+
+$$
+N(k) = \frac{k^6 + 3k^4 + 4k^3 + 2k^2 + 2k}{12}.
+$$
+
+For $k = 2$: $(64 + 48 + 32 + 8 + 4)/12 = 13$. That matches the chemistry:
+benzene, one monosubstituted ring, three disubstituted (ortho, meta, para),
+three trisubstituted, three tetrasubstituted, and one each with five and six
+substituents, for $1 + 1 + 3 + 3 + 3 + 1 + 1 = 13$.
+
+## Try it
+
+The figure below enumerates all $k^6$ labellings by brute force, groups them
+into orbits, and checks the count against Burnside's formula. Click a
+molecule to see its orbit. The orbit size times the number of symmetries
+that fix the pattern is always 12; that's the orbit–stabiliser theorem, and
+it's why the averaging works.
+
+<BenzeneCounter client:visible />
+
+## The same check in Python
+
+The brute-force side fits in a few lines: map every labelling to a
+canonical form (the smallest of its 12 images) and count the distinct forms.
+
+```python
+from itertools import product
+
+def symmetries(n=6):
+    rotations = [[(i + r) % n for i in range(n)] for r in range(n)]
+    reflections = [[(r - i) % n for i in range(n)] for r in range(n)]
+    return rotations + reflections
+
+def canonical(ring, syms):
+    return min(tuple(ring[j] for j in s) for s in syms)
+
+def count_distinct(k, n=6):
+    syms = symmetries(n)
+    return len({canonical(c, syms) for c in product(range(k), repeat=n)})
+
+print([count_distinct(k) for k in (2, 3, 4)])  # [13, 92, 430]
+```
+
+This works for six positions, but it touches every one of the $k^n$
+labellings, which stops being an option quickly.
+
+## Beyond the ring
+
+A benzene ring has an obvious symmetry group. A general molecule, viewed as
+a graph of functional groups, doesn't: you first have to find its
+automorphisms, and then enumerate labellings so that each orbit is produced
+exactly once, without generating the duplicates and throwing them away.
+
+That is what [Grouper](/grouper-demo/) does. It uses
+[nauty](https://pallini.di.uniroma1.it/) to compute graph symmetries and to
+generate vertex colourings up to those symmetries, so every molecule in an
+enumerated chemical space appears once. The ring above is the smallest
+interesting case of the same idea.

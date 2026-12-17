@@ -1,0 +1,39 @@
+---
+import Writing from "../../layouts/Writing.astro"
+import { getPosts, formatDate } from "../../lib/writing"
+
+const posts = await getPosts()
+---
+
+<Writing
+  title="Writing"
+  path="/writing/"
+  description="Notes and explainers on machine learning, molecular simulation and the maths underneath them."
+>
+  <section class="writing-intro">
+    <h1>Writing</h1>
+    <p>
+      Notes and explainers on machine learning, molecular simulation and the
+      maths underneath them.
+    </p>
+  </section>
+
+  {posts.length === 0 ? (
+    <p class="writing-empty">Nothing here yet.</p>
+  ) : (
+    <ol class="post-list">
+      {posts.map(post => (
+        <li>
+          <a href={`/writing/${post.id}/`}>
+            <h2>
+              {post.data.title}
+              {post.data.draft && <span class="draft-badge">Draft</span>}
+            </h2>
+            <p>{post.data.description}</p>
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+          </a>
+        </li>
+      ))}
+    </ol>
+  )}
+</Writing>
