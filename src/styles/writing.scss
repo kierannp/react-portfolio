@@ -1053,9 +1053,12 @@ $prose-width: 70ch;
     }
   }
 
+  li {
+    padding: 16px 0;
+  }
+
   a {
     display: block;
-    padding: 16px 0;
     font-family: "Montserrat";
     font-size: 20px;
     font-weight: 700;
@@ -1078,4 +1081,29 @@ $prose-width: 70ch;
   font-weight: 600;
   color: #111;
   text-underline-offset: 3px;
+}
+
+// Date and tag chips under each homepage title; chips match the project cards.
+.writing-home-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+
+  time {
+    font-family: "Open Sans";
+    font-size: 14px;
+    color: #6b7076;
+    margin-right: 6px;
+  }
+}
+
+.writing-home-tag {
+  background-color: #ddd;
+  color: #333;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: "Montserrat";
+  font-size: 12px;
 }

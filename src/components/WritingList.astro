@@ -1,7 +1,7 @@
 ---
 // Homepage section: titles of published posts, newest first, so people
 // scrolling the homepage see the writing without opening the nav.
-import { getPosts } from "../lib/writing"
+import { getPosts, formatDate } from "../lib/writing"
 
 const posts = await getPosts()
 ---
@@ -15,6 +15,12 @@ const posts = await getPosts()
           {posts.map(post => (
             <li>
               <a href={`/writing/${post.id}/`}>{post.data.title}</a>
+              <p class="writing-home-meta">
+                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                {post.data.tags.map(tag => (
+                  <span class="writing-home-tag">{tag}</span>
+                ))}
+              </p>
             </li>
           ))}
         </ul>
