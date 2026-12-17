@@ -1,12 +1,34 @@
 ---
 title: "Counting molecules once: Burnside's lemma on a benzene ring"
-description: "How many molecules can you make by decorating a benzene ring? Counting labellings overcounts; group theory tells you by exactly how much."
+description: "Generative models sample chemical space; for bounded design problems you can enumerate it exactly, each molecule once. Burnside's lemma on a benzene ring shows how."
 date: 2026-12-16
 tags: [group theory, cheminformatics, Grouper]
 draft: true
 ---
 
 import BenzeneCounter from "../../components/writing/BenzeneCounter.jsx"
+
+Generative models are the default answer to molecular design right now.
+Train a VAE, a diffusion model or a language model on a large set of
+molecules, sample from it, and you get plausible new structures in seconds.
+I've built models like these, and they earn their place: when a space is
+astronomically large, or when you want candidates steered toward a target
+property, learning a distribution is often the only practical way in.
+
+But they also get used for questions that don't need them. A generative
+model *samples*. It can't tell you whether it has missed a molecule, and it
+will often propose the same one many times, which is why the standard
+benchmarks report validity, uniqueness and novelty next to everything else.
+If the question is "what are all the molecules I can build from these
+pieces?", a sample is the wrong kind of answer.
+
+For many practical design problems (a fixed scaffold, a handful of building
+blocks, a bounded size) that question has an exact answer, and you can
+compute it: not by generating candidates and throwing away the duplicates,
+but by enumerating each molecule exactly once. What makes that possible is
+symmetry, and the smallest place to see it is a benzene ring.
+
+## Six positions, two choices
 
 Put a hydrogen or a substituent X on each of the six carbons of a benzene
 ring. How many different molecules can you make?
@@ -123,3 +145,10 @@ That is what [Grouper](/grouper-demo/) does. It uses
 generate vertex colourings up to those symmetries, so every molecule in an
 enumerated chemical space appears once. The ring above is the smallest
 interesting case of the same idea.
+
+None of this makes generative models obsolete. Enumeration grows
+combinatorially, and past a certain size sampling is the only option left.
+But where a space can be enumerated, doing so gives you something no sampler
+can: a complete, duplicate-free reference set. You can score it, filter it,
+train on it, or use it to check what a generative model is actually
+covering.
