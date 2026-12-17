@@ -97,7 +97,7 @@ export default {
       links: [
         { label: "Publication", url: "https://www.nature.com/articles/s41524-026-02263-y" },
         { label: "Code", url: "https://github.com/mosdef-hub/Grouper" },
-        { label: "Explainer", url: "/writing/counting-molecules-once/" }
+        { label: "Blog post", url: "/writing/counting-molecules-once/" }
       ],
       date: "2026-08-27",
       tags: ["Graph Theory", "Group Theory", "Generative Molecular Design"],
