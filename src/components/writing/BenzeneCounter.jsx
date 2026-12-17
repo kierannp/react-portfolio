@@ -60,17 +60,46 @@ function orbits(k) {
     })
 }
 
-const fixedCount = (perm, k) => {
-  // Colourings fixed by a permutation = k^(number of cycles).
+// Lengths of the cycles a symmetry splits the six positions into.
+const cycleLengths = perm => {
   const seen = new Array(N).fill(false)
-  let cycles = 0
+  const out = []
   for (let i = 0; i < N; i++) {
     if (seen[i]) continue
-    cycles++
-    for (let j = i; !seen[j]; j = perm[j]) seen[j] = true
+    let len = 0
+    for (let j = i; !seen[j]; j = perm[j]) {
+      seen[j] = true
+      len++
+    }
+    out.push(len)
   }
-  return k ** cycles
+  return out
 }
+
+// Burnside: colourings fixed by a symmetry = k^(number of cycles).
+const fixedCount = (perm, k) => k ** cycleLengths(perm).length
+
+// Pólya: substitute x_i -> 1 + (k - 1) s^i into the cycle index, i.e. H gets
+// weight 1 and every non-H substituent weight s. The coefficient of s^j is the
+// number of distinct molecules with j substituted positions.
+function polyaBySubstitution(k) {
+  const total = new Array(N + 1).fill(0)
+  for (const { perm } of SYMMETRIES) {
+    let poly = [1]
+    for (const len of cycleLengths(perm)) {
+      const next = new Array(poly.length + len).fill(0)
+      poly.forEach((c, d) => {
+        next[d] += c // the whole cycle is H
+        next[d + len] += c * (k - 1) // the whole cycle is one of the k-1 substituents
+      })
+      poly = next
+    }
+    poly.forEach((c, d) => (total[d] += c))
+  }
+  return total.map(c => c / SYMMETRIES.length)
+}
+
+const substituted = ring => ring.filter(v => v !== 0).length
 
 const Ring = ({ ring, size = 64, selected, onClick, title }) => {
   const r = size * 0.3
@@ -112,15 +141,24 @@ const Ring = ({ ring, size = 64, selected, onClick, title }) => {
 
 export default function BenzeneCounter() {
   const [k, setK] = useState(2)
-  const [selected, setSelected] = useState(null)
+  const [selected, setSelected] = useState(null) // key of the chosen molecule
+  const [only, setOnly] = useState(null) // show only molecules with this many substituents
   const list = useMemo(() => orbits(k), [k])
   const terms = useMemo(() => SYMMETRIES.map(s => fixedCount(s.perm, k)), [k])
   const burnside = terms.reduce((a, b) => a + b, 0) / SYMMETRIES.length
-  const sel = selected === null ? null : list[selected]
+  const polya = useMemo(() => polyaBySubstitution(k), [k])
+  const brute = useMemo(() => {
+    const c = new Array(N + 1).fill(0)
+    list.forEach(o => c[substituted(o.rep)]++)
+    return c
+  }, [list])
+  const shown = only === null ? list : list.filter(o => substituted(o.rep) === only)
+  const sel = list.find(o => key(o.rep) === selected) || null
 
   const choose = next => {
     setK(next)
     setSelected(null)
+    setOnly(null)
   }
 
   return (
@@ -159,14 +197,57 @@ export default function BenzeneCounter() {
         </div>
       </div>
 
+      <p className="bz-breakdown-label" id="bz-breakdown-label">
+        Molecules by number of substituted positions
+        {k > 2 ? ` (any of ${SUBSTITUENTS.slice(1, k).map(s => s.label).join(", ")})` : ""}.
+        Click a column to show only those.
+      </p>
+      <div className="bz-breakdown">
+        <table aria-labelledby="bz-breakdown-label">
+          <thead>
+            <tr>
+              <th scope="row">Substituted</th>
+              {brute.map((_, j) => (
+                <th key={j} scope="col">
+                  <button
+                    type="button"
+                    className={only === j ? "is-active" : ""}
+                    aria-pressed={only === j}
+                    onClick={() => setOnly(only === j ? null : j)}
+                  >
+                    {j}
+                  </button>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Brute force</th>
+              {brute.map((c, j) => (
+                <td key={j}>{c}</td>
+              ))}
+            </tr>
+            <tr>
+              <th scope="row">Pólya</th>
+              {polya.map((c, j) => (
+                <td key={j} className={c === brute[j] ? "is-match" : "is-mismatch"}>
+                  {c}
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <div className="bz-grid">
-        {list.map((o, i) => (
+        {shown.map(o => (
           <Ring
             key={key(o.rep)}
             ring={o.rep}
             size={k === 4 ? 44 : 56}
-            selected={selected === i}
-            onClick={() => setSelected(selected === i ? null : i)}
+            selected={selected === key(o.rep)}
+            onClick={() => setSelected(selected === key(o.rep) ? null : key(o.rep))}
             title={`${o.members.length} labelling${o.members.length > 1 ? "s" : ""} of the ring give this molecule`}
           />
         ))}

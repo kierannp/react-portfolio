@@ -613,3 +613,72 @@ $prose-width: 70ch;
     margin: 0;
   }
 }
+
+.bz .bz-breakdown {
+  overflow-x: auto;
+  margin-bottom: 14px;
+
+  table {
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 14px;
+    background: #fff;
+    border: 1px solid $border-soft;
+    border-radius: $radius-btn;
+  }
+  th,
+  td {
+    padding: 5px 10px;
+    text-align: center;
+    border-bottom: 1px solid $border-soft;
+  }
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  th[scope="row"] {
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  thead button {
+    min-width: 28px;
+    border: 1px solid #111;
+    background: #fff;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 1px 6px;
+
+    &.is-active {
+      background: #111;
+      color: #fff;
+    }
+  }
+  .is-mismatch {
+    color: #b91c1c;
+    font-weight: 700;
+  }
+
+  // Phones: after the base rules so these win.
+  @include media("<tablet") {
+    table {
+      font-size: 13px;
+    }
+    th,
+    td {
+      padding: 4px 3px;
+    }
+    thead button {
+      min-width: 24px;
+      padding: 1px 4px;
+    }
+  }
+}
+
+.bz .bz-breakdown-label {
+  font-size: 13px;
+  color: #6b7076;
+  margin: 0 0 6px;
+}
