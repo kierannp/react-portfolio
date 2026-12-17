@@ -1,10 +1,6 @@
-
-.cache
-public
-public/*
 node_modules
-.git
-.cache
+dist
+.astro
 .env*
 .DS_Store
 .gz

@@ -1,0 +1,83 @@
+---
+import Base from "../layouts/Base.astro"
+import data from "../yourdata"
+
+// The live app runs on Google Cloud Run (Grouper needs RDKit, nauty and a
+// compiled C++ extension, which a static GitHub Pages site can't host).
+const fullUrl = data.grouperDemo.url
+// PUBLIC_GROUPER_DEMO_URL lets `npm run dev` point at a local copy of the
+// app (python grouper-demo/app.py).
+const embedUrl = `${import.meta.env.PUBLIC_GROUPER_DEMO_URL || fullUrl}/?embed=1`
+---
+
+<Base
+  title="Grouper interactive demo"
+  path="/grouper-demo/"
+  image="/grouper-demo-preview.png"
+  description="Try Grouper in the browser: fragment molecules into functional groups, exhaustively enumerate chemical spaces, sample new molecules, and swap any position on a molecule for every group that fits there, with CSV/SDF/JSON downloads."
+>
+  <div class="demo-page">
+    <header class="demo-header">
+      <a href="/#work" class="demo-back">&larr; Kieran Nehil-Puleo</a>
+      <a class="btn demo-open" href={fullUrl} target="_blank" rel="noopener noreferrer">
+        Open full screen
+      </a>
+    </header>
+
+    <section class="demo-intro">
+      <h1>Grouper: try it live</h1>
+      <p>
+        Grouper describes molecules as graphs of functional groups and uses
+        graph symmetry to generate each molecule exactly once. Below is the
+        real library running on a small server: fragment a molecule with a
+        group-contribution library, enumerate every molecule you can build
+        from a handful of groups, sample new ones at random, or pick a
+        position on a molecule and see every group that could sit there
+        instead. Every result can be downloaded as CSV, SDF or Grouper
+        JSON.
+      </p>
+      <p class="demo-links">
+        <a
+          href="https://www.nature.com/articles/s41524-026-02263-y"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Paper (npj Computational Materials)
+        </a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://github.com/mosdef-hub/Grouper" target="_blank" rel="noopener noreferrer">
+          Source code
+        </a>
+      </p>
+    </section>
+
+    <div class="demo-frame">
+      <div class="demo-loading" role="status" id="demo-loading">
+        <div class="demo-spinner" aria-hidden="true"></div>
+        <p>Starting the demo&hellip;</p>
+        <p class="demo-loading-note">
+          If it has been idle, the server takes a few seconds to wake up.
+        </p>
+      </div>
+      <!-- The app is on another origin; it needs scripts and its own storage,
+           plus downloads for the CSV/SDF/JSON buttons, but must not be able
+           to navigate this page. -->
+      <iframe
+        id="demo-iframe"
+        src={embedUrl}
+        title="Grouper interactive demo"
+        allow="clipboard-write"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups allow-popups-to-escape-sandbox"
+        referrerpolicy="no-referrer"></iframe>
+      <!-- Inline (not deferred) so the listener is attached before the
+           iframe can finish loading. -->
+      <script is:inline>
+        document
+          .getElementById("demo-iframe")
+          .addEventListener("load", () => document.getElementById("demo-loading").remove(), {
+            once: true,
+          })
+      </script>
+    </div>
+  </div>
+</Base>

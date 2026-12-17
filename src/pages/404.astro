@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro"
+import Navbar from "../components/Navbar.jsx"
+---
+
+<Base title="404: Not found">
+  <Navbar client:load />
+  <main>
+    <h1>404: Not Found</h1>
+    <p>You just hit a route that doesn&#39;t exist... the sadness.</p>
+  </main>
+</Base>

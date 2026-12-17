@@ -1,87 +1,42 @@
-## A clean, beautiful, minimal and responsive portfolio template for Developers!
+# kierannp.github.io
 
-![Web 1920 – 1](https://user-images.githubusercontent.com/16558205/101065060-b44bfc80-35ba-11eb-8ab4-1e6f140c1ec9.png)
+Source for [kierannp.github.io](https://kierannp.github.io), built with
+[Astro](https://astro.build) and React. Originally based on
+[chetanverma16/react-portfolio-template](https://github.com/chetanverma16/react-portfolio-template).
 
-To view a live example, **[click here](https://react-portfolio-template.netlify.app/)**.
+Astro renders every page to static HTML at build time, so search engines and
+link previews see the full content. Sections that need JavaScript in the
+browser (fade-ins, "Read more", the map) are React components hydrated with
+`client:*` directives in `src/pages/index.astro`.
 
+## Layout
 
-Just change `src/yourdata.js` to get your personal portfolio. Feel free to use it as-is or customize it as much as you want.
+| Path | What it is |
+| --- | --- |
+| `src/yourdata.js` | Almost all page content: text, projects, credentials, links |
+| `src/pages/` | `index.astro`, `grouper-demo.astro`, `404.astro` |
+| `src/layouts/Base.astro` | `<head>`: title, description, canonical, Open Graph, JSON-LD |
+| `src/components/` | React sections and cards |
+| `src/styles/` | SCSS, all pulled in through `mains.scss` |
+| `public/` | Served as-is: CV, portrait, icons, manifest, robots.txt, Search Console verification file |
+| `grouper-demo/` | The Grouper demo app, hosted separately on Cloud Run (see its README) |
 
-But if you want to **contribute** and make this much better for other developer have a look at [Issues](https://github.com/chetanverma16/react-portfolio-template/issues).
-
-
-If you created something awesome and want to contribute then feel free to open an [pull request](https://github.com/chetanverma16/react-portfolio-template/pulls).
-
-## Features
-- Responsive
-- Modern Design
-- Clean Animations
-- Easy to use
-
-
-## Sections
-✔️ Header
-✔️ Work
-✔️ About
-✔️ Skills
-✔️ Contact
-
-
-## How To Use 
-
-From your command line, clone and run react-portfolio-template:
+## Commands
 
 ```bash
-# Clone this repository
-$ git clone https://github.com/chetanverma16/react-portfolio-template
-
-# Go into the repository
-$ cd react-portfolio-template
-
-# Install dependencies
-$ yarn
-
-#Start's development server
-$ gatsby develop
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # writes dist/
+npm run preview    # serve dist/ locally
+npm run deploy     # build, then push dist/ to kierannp/kierannp.github.io (gh-pages)
 ```
 
-#### Personalize page content in `/src/yourdata.js` & modify it as per your need.
+## Environment
 
-```javascript
-/* Change this file to get your Personal Porfolio */
- // Edit Values of these variables
+Put these in `.env` (or `.env.development` / `.env.production`); they are
+git-ignored.
 
-name:"chetan",
-headerTagline:[
-"Building digital",.... 
-]
-
-```
-
-## Deployment
-When you are done with the setup, you should host your website online.
-We highly recommend to read through the [Deploying on Github Pages](https://create-react-app.dev/docs/deployment/#github-pages) docs for React.
-
-#### Deploying to Netlify
-
-You could also host directly with Netlify by linking your own repository.
-
-[![Deploy To Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/chetanverma16/react-portfolio-template)
-
-For more information, read [hosting on Netlify](https://create-react-app.dev/docs/deployment/#netlify).
-
-
-## Technologies Used 
-
-- [React](https://reactjs.org/)
-- [Gatsby](https://www.gatsbyjs.com/)
-
-
-
-## For the Future
-If you have awesome ideas on your mind
-Please don't hesitate to open a [pull request](https://github.com/chetanverma16/react-portfolio-template/pulls).
-
-## Thanks
-If you like this portfolio template don't forget give it a ⭐ and also share it with me at [here](mailto:hello@chetanverma.com)
-
+- `PUBLIC_GOOGLE_MAPS_API_KEY`: key for the Adventures map.
+- `PUBLIC_GROUPER_DEMO_URL` (optional): point the demo page at a local copy of
+  the app, e.g. `PUBLIC_GROUPER_DEMO_URL=http://127.0.0.1:7861 npm run dev`
+  with `PORT=7861 python grouper-demo/app.py` running.

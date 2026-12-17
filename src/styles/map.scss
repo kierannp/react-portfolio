@@ -59,6 +59,9 @@
   position: relative;
   width: 80vw;
   margin: 0 auto;
+  // The map only loads once scrolled near; reserve its 480px so the page
+  // doesn't jump when it appears.
+  min-height: 480px;
 }
 
 .adventures-panel {

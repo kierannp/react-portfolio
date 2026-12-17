@@ -1,0 +1,102 @@
+---
+// Page shell + SEO tags (replaces Gatsby's seo.js / react-helmet).
+import "../styles/mains.scss"
+import data from "../yourdata"
+
+const site = {
+  title: "Kieran Nehil-Puleo",
+  description:
+    "ML researcher in the physical sciences, now in quantitative finance. Materials Science Ph.D. (Vanderbilt) and NSF Graduate Research Fellow.",
+  author: "Kieran Nehil-Puleo",
+  siteUrl: "https://kierannp.github.io",
+  image: "/portrait.jpg",
+}
+
+interface Props {
+  title: string
+  description?: string
+  // Site-relative path of this page; each page is its own canonical URL.
+  path?: string
+  // Site-relative share image; defaults to the portrait.
+  image?: string
+}
+
+const { title, description, path = "/", image } = Astro.props
+const metaDescription = description || site.description
+const personImage = `${site.siteUrl}${site.image}`
+const metaImage = image ? `${site.siteUrl}${image}` : personImage
+const pageUrl = `${site.siteUrl}${path}`
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Kieran Nehil-Puleo",
+  url: site.siteUrl,
+  image: personImage,
+  jobTitle: "ML + Quant Researcher",
+  description: metaDescription,
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "Vanderbilt University" },
+    { "@type": "CollegeOrUniversity", name: "Michigan State University" },
+  ],
+  knowsAbout: [
+    "Machine Learning",
+    "Quantitative Finance",
+    "Graph Neural Networks",
+    "Materials Science",
+    "Molecular Simulation",
+  ],
+  sameAs: [
+    "https://github.com/kierannp",
+    "https://www.linkedin.com/in/kieran-nehil-puleo-b4a16a10b/",
+    "https://www.researchgate.net/profile/Kieran-Nehil-Puleo",
+    "https://lab.vanderbilt.edu/zyang-lab/person/nehil-puleo-d-kieran/",
+    "https://pubs.acs.org/doi/10.1021/acs.jpcb.3c07304",
+    "https://www.nature.com/articles/s41524-026-02263-y",
+  ],
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>{`${site.title} — ${title}`}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={pageUrl} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={metaImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={metaImage} />
+    <meta name="twitter:creator" content={site.author} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={metaDescription} />
+
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" />
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="anonymous" />
+    <meta name="theme-color" content="#000000" />
+    {[48, 72, 96, 144, 192, 256, 384, 512].map(s => (
+      <link rel="apple-touch-icon" sizes={`${s}x${s}`} href={`/icons/icon-${s}x${s}.png`} />
+    ))}
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    {data.goatcounterCode && (
+      <script
+        is:inline
+        async
+        src="https://gc.zgo.at/count.js"
+        data-goatcounter={`https://${data.goatcounterCode}.goatcounter.com/count`}
+      />
+    )}
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

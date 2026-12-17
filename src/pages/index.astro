@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro"
+import Navbar from "../components/Navbar.jsx"
+import Header from "../components/Header.jsx"
+import About from "../components/about.jsx"
+import Work from "../components/Work.jsx"
+import Skills from "../components/skills.jsx"
+import AdventuresIntro from "../components/AdventuresIntro.jsx"
+import Map from "../components/map.jsx"
+import Footer from "../components/Footer.jsx"
+---
+
+<Base title="ML Researcher, Physical Sciences & Quantitative Finance">
+  <!-- Every section is rendered to HTML at build time; client:* marks the
+       ones that need React in the browser (fade-ins, Read more, the map). -->
+  <Navbar client:load />
+  <main>
+    <Header client:load />
+    <hr class="divider" />
+    <About client:load />
+    <hr class="divider" />
+    <Work client:load />
+    <hr class="divider" />
+    <Skills />
+    <hr class="divider" />
+    <AdventuresIntro client:load />
+    <Map client:visible />
+    <hr class="divider" />
+    <Footer client:load />
+  </main>
+</Base>
