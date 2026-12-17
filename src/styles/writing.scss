@@ -1027,3 +1027,55 @@ $prose-width: 70ch;
     transition: none;
   }
 }
+
+// Homepage "Writing" section: titles only.
+.writing-home-wrapper {
+  width: 80vw;
+  margin-top: 10vh;
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 16px;
+  }
+}
+
+.writing-home-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 70ch;
+
+  li {
+    border-top: 1px solid $border-soft;
+
+    &:last-child {
+      border-bottom: 1px solid $border-soft;
+    }
+  }
+
+  a {
+    display: block;
+    padding: 16px 0;
+    font-family: "Montserrat";
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #111;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+.writing-home-all {
+  display: inline-block;
+  margin-top: 16px;
+  font-family: "Open Sans";
+  font-size: 16px;
+  font-weight: 600;
+  color: #111;
+  text-underline-offset: 3px;
+}

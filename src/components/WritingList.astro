@@ -1,0 +1,25 @@
+---
+// Homepage section: titles of published posts, newest first, so people
+// scrolling the homepage see the writing without opening the nav.
+import { getPosts } from "../lib/writing"
+
+const posts = await getPosts()
+---
+
+{posts.length > 0 && (
+  <div class="section" id="writing">
+    <div class="container">
+      <div class="writing-home-wrapper">
+        <h1>Writing</h1>
+        <ul class="writing-home-list">
+          {posts.map(post => (
+            <li>
+              <a href={`/writing/${post.id}/`}>{post.data.title}</a>
+            </li>
+          ))}
+        </ul>
+        <a class="writing-home-all" href="/writing/">All writing &rarr;</a>
+      </div>
+    </div>
+  </div>
+)}
