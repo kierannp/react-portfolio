@@ -363,13 +363,14 @@ generate vertex colourings up to those symmetries, so every molecule in an
 enumerated chemical space appears once. The ring above is the smallest
 interesting case of the same idea.
 
-None of this makes generative models obsolete. Enumeration grows
-combinatorially, and past a certain size sampling is the only option left.
-But where a space can be enumerated, doing so gives you something no sampler
-can: a complete, duplicate-free reference set. You can score it, filter it,
-train on it, or use it to check what a generative model is actually
-covering. And for chemistry with too little data to learn a prior from, it
-may be the only systematic way to explore at all.
+So step 0 doesn't have to be a choice between enumeration and a generative
+model. When the space is small enough, enumerate it and get every candidate
+exactly once. When it isn't, sample it, but sample over molecules rather
+than labellings, using the same symmetry you would have used to enumerate.
+Neither needs training data, which is exactly where they earn their place:
+chemistry with no database behind it. Where a large database does exist, a
+generative model is a reasonable step 0, and a symmetry-aware sample of the
+same space is a good way to check what it is missing.
 
 [^cayley]: A. Cayley, "On the mathematical theory of isomers", *Philosophical Magazine* **47**, 444–447 (1874).
 
