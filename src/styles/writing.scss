@@ -807,3 +807,223 @@ $prose-width: 70ch;
 .cyc .cyc-mirror-label {
   fill: #2563eb;
 }
+
+// SamplingStrategies figure
+.strat {
+  .strat-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    @include media("<tablet") {
+      grid-template-columns: 1fr;
+    }
+
+    > li {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid $border-soft;
+      border-radius: $radius-btn;
+      padding: 12px;
+      font-size: 14px;
+      line-height: 1.45;
+
+      &.is-biased {
+        border-color: #d1d5db;
+        background: #f9fafb;
+      }
+      &.is-uniform {
+        border: 2px solid #c2410c;
+      }
+
+      > strong {
+        font-family: "Montserrat";
+        font-size: 15px;
+        margin-bottom: 8px;
+      }
+    }
+  }
+
+  .strat-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 4px;
+    color: #44474d;
+
+    li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 2px;
+
+      &::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: #9ca3af;
+      }
+      &:first-child::before {
+        content: "•";
+      }
+    }
+  }
+
+  .strat-p {
+    margin-top: auto;
+    font-size: 14px;
+
+    .katex-display {
+      margin: 0.5em 0;
+    }
+  }
+
+  .strat-plus,
+  .strat-minus {
+    display: flex;
+    gap: 4px;
+    margin: 2px 0 0;
+    font-size: 13px;
+
+    span {
+      flex: 0 0 10px;
+      font-weight: 700;
+    }
+  }
+  .strat-plus span {
+    color: #15803d;
+  }
+  .strat-minus span {
+    color: #b91c1c;
+  }
+}
+
+// SamplingSimulator figure
+.sim {
+  .sim-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+
+    button {
+      border: 1px solid #111;
+      background: #111;
+      color: #fff;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+
+      &.sim-reset {
+        background: #fff;
+        color: #111;
+      }
+    }
+  }
+  .sim-count {
+    font-size: 13px;
+    color: #6b7076;
+  }
+
+  .sim-table {
+    background: #fff;
+    border: 1px solid $border-soft;
+    border-radius: $radius-btn;
+    padding: 4px 10px;
+  }
+  .sim-row {
+    display: grid;
+    grid-template-columns: 66px 112px 40px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    padding: 2px 0;
+    border-bottom: 1px solid #f1f2f4;
+    font-size: 13px;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+    @include media("<tablet") {
+      grid-template-columns: 58px 32px minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+
+      .sim-cells-col {
+        display: none;
+      }
+    }
+  }
+  .sim-head {
+    font-weight: 700;
+    font-size: 12px;
+    color: #44474d;
+    padding: 6px 0;
+  }
+  .sim-mol {
+    line-height: 0;
+  }
+  .sim-cells {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+
+    i {
+      width: 7px;
+      height: 7px;
+      background: #111;
+      border-radius: 1px;
+    }
+  }
+  .sim-aut {
+    text-align: center;
+    font-weight: 600;
+  }
+  .sim-bar-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sim-bar {
+    position: relative;
+    flex: 1;
+    height: 10px;
+    background: #f1f2f4;
+    border-radius: 3px;
+  }
+  .sim-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: #111;
+    border-radius: 3px;
+    transition: width 0.25s ease;
+  }
+  .sim-fill-c {
+    background: #c2410c;
+  }
+  .sim-expect {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 2px;
+    margin-left: -1px;
+    background: #2563eb;
+  }
+  .sim-val {
+    width: 42px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: #44474d;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sim .sim-fill {
+    transition: none;
+  }
+}

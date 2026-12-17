@@ -11,6 +11,8 @@ import ScreeningWorkflow from "../../components/writing/ScreeningWorkflow.jsx"
 import SpaceMap from "../../components/writing/SpaceMap.jsx"
 import BenzeneForms from "../../components/writing/BenzeneForms.jsx"
 import CycleExamples from "../../components/writing/CycleExamples.jsx"
+import SamplingStrategies from "../../components/writing/SamplingStrategies.jsx"
+import SamplingSimulator from "../../components/writing/SamplingSimulator.jsx"
 
 Most computational screening studies have the same shape. You propose
 candidate molecules, filter them with cheap checks, spend expensive
@@ -264,6 +266,89 @@ print([count_distinct(k) for k in (2, 3, 4)])  # [13, 92, 430]
 
 This works for six positions, but it touches every one of the $k^n$
 labellings, which stops being an option quickly.
+
+## Sampling with symmetry
+
+Past roughly $10^{11}$ molecules, enumeration stops being an option and you
+sample instead. Symmetry matters just as much there, because it decides what
+your sampler is actually uniform over.
+
+The obvious sampler draws a labelling at random, putting a random
+substituent on every position, and reports the molecule it describes. Every
+labelling is equally likely, but molecules are orbits, and orbits come in
+different sizes. The orbit–stabiliser theorem gives the size: if
+$\mathrm{Aut}(M)$ is the set of symmetries that leave a labelling of $M$
+unchanged, then
+
+$$
+|\mathrm{orbit}(M)| = \frac{|G|}{|\mathrm{Aut}(M)|},
+$$
+
+so the probability of drawing molecule $M$ is
+
+$$
+P(M) \;=\; \frac{|\mathrm{orbit}(M)|}{k^n} \;=\; \frac{|G|}{k^n\,|\mathrm{Aut}(M)|} \;\propto\; \frac{1}{|\mathrm{Aut}(M)|}.
+$$
+
+The more symmetric a molecule, the less often you see it. On the ring with H
+and X, benzene itself is fixed by all 12 symmetries and turns up with
+probability $1/64$; 1,2,4-trisubstituted benzene is fixed only by the
+identity and turns up $12/64$ of the time. That is twelve times as often,
+though each is one molecule.
+
+Removing duplicates doesn't fix this. Canonicalising each sample and keeping
+only new molecules gives a set without repeats, but which molecules a finite
+run finds, and in what order, is still weighted by $1/|\mathrm{Aut}(M)|$.
+Any average over the samples (of a property, a score, a hit rate) inherits
+the bias.
+
+There are three ways to draw uniformly over molecules instead:
+
+1. **Sample representatives.** Enumerate one labelling per orbit, as nauty's
+   tools do, and draw from that list. This is exactly uniform, but it needs
+   the list, so it only works where enumeration does.
+2. **Rejection.** Draw a labelling as before, compute $|\mathrm{Aut}(M)|$, and
+   keep the draw with probability $|\mathrm{Aut}(M)|/|G|$. Then
+
+   $$
+   P(\text{keep } M) \;\propto\; \frac{1}{|\mathrm{Aut}(M)|} \cdot \frac{|\mathrm{Aut}(M)|}{|G|} \;=\; \frac{1}{|G|},
+   $$
+
+   the same for every molecule. The price is the discarded draws: you keep a
+   fraction $N/k^n$ of them on average, the number of molecules over the
+   number of labellings. That is $13/64 \approx 20\%$ for the ring, and close
+   to $1/|G|$ whenever most molecules have no symmetry.
+3. **Weights.** Keep every draw but weight it by $|\mathrm{Aut}(M)|$. The
+   weighted average
+
+   $$
+   \hat f \;=\; \frac{\sum_s |\mathrm{Aut}(M_s)|\, f(M_s)}{\sum_s |\mathrm{Aut}(M_s)|}
+   $$
+
+   estimates the average of $f$ over distinct molecules, and no draw is
+   wasted.
+
+Neither of the last two enumerates anything. They need $|\mathrm{Aut}(M)|$
+only for the molecules actually drawn, which nauty computes for a single
+graph quickly.
+
+<SamplingStrategies />
+
+The simulator below runs plain sampling and rejection side by side on the
+ring, using the same draws for both. A few
+thousand draws are enough to see plain sampling settle on frequencies
+proportional to orbit size, and the corrected sampler settle on $1/13$ for
+every molecule.
+
+<SamplingSimulator client:visible />
+
+Grouper has both sides of this trade-off. `random_generate` draws from
+nauty's list of canonical coloured graphs, so it is uniform over graphs but
+limited to the sizes where that list can be built, around ten groups. A
+direct sampler builds each molecule straight from the groups and their
+ports and canonicalises it to remove duplicates. It scales to far larger
+molecules, at the cost of the $1/|\mathrm{Aut}(M)|$ bias, which the weights
+above undo when uniform statistics matter.
 
 ## Beyond the ring
 

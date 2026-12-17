@@ -13,7 +13,7 @@ const SUBSTITUENTS = [
 ]
 
 // Each symmetry is a permutation of positions 0..5.
-const SYMMETRIES = [
+export const SYMMETRIES = [
   ...Array.from({ length: N }, (_, r) => ({
     name: r === 0 ? "identity" : `rotate ${r * 60}°`,
     perm: Array.from({ length: N }, (_, i) => (i + r) % N),
@@ -25,7 +25,7 @@ const SYMMETRIES = [
 ]
 
 const apply = (ring, perm) => perm.map(j => ring[j])
-const key = ring => ring.join("")
+export const key = ring => ring.join("")
 
 function allRings(k) {
   const out = []
@@ -44,7 +44,7 @@ function allRings(k) {
 // Group all k^6 colourings into orbits; the representative is the
 // lexicographically smallest member, which also orders the list (by number of
 // substituents, then pattern).
-function orbits(k) {
+export function orbits(k) {
   const seen = new Map()
   for (const ring of allRings(k)) {
     const images = SYMMETRIES.map(s => apply(ring, s.perm))
@@ -101,7 +101,7 @@ function polyaBySubstitution(k) {
 
 const substituted = ring => ring.filter(v => v !== 0).length
 
-const Ring = ({ ring, size = 64, selected, onClick, title }) => {
+export const Ring = ({ ring, size = 64, selected, onClick, title }) => {
   const r = size * 0.3
   const c = size / 2
   const pts = Array.from({ length: N }, (_, i) => {
