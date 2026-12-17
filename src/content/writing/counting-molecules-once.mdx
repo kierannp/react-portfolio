@@ -55,7 +55,11 @@ bounded size) that is computable, without generating candidates and throwing
 away the duplicates.
 
 Which approach fits depends mostly on two things: how big the space is, and
-how much data there is to learn from.
+how much data there is to learn from. Between enumeration and generative
+models sit the stochastic searches: random search, genetic algorithms,
+Monte Carlo. Like enumeration they need no training data, but they do need a
+property to steer by, and they pay for it by evaluating that property over
+and over.
 
 <SpaceMap />
 

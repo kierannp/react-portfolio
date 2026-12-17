@@ -8,7 +8,7 @@ const STAGES = [
   {
     step: "0",
     name: "Generate candidates",
-    what: "Enumerate, sample, or draw from a generative model",
+    what: "Enumerate, sample at random, search (genetic algorithms, Monte Carlo), or draw from a generative model",
     count: "10⁶–10¹¹",
     width: 100,
     key: true,
@@ -23,7 +23,7 @@ const STAGES = [
   {
     step: "2",
     name: "Simulate",
-    what: "Expensive physics: molecular dynamics, DFT, free-energy calculations",
+    what: "Expensive physics: molecular dynamics, DFT, free energies with enhanced sampling (umbrella sampling, metadynamics)",
     count: "10²–10⁴",
     width: 45,
   },
@@ -54,7 +54,9 @@ export default function ScreeningWorkflow() {
       </ol>
       <p className="flow-loop">
         <strong>Then loop:</strong> results feed back into step 0. Adjust the
-        building blocks or rules and generate again.
+        building blocks or rules and generate again. Guided searches such as
+        genetic algorithms run this loop many times, scoring each generation
+        with steps 1–2.
       </p>
       <figcaption>
         A typical computational screening study. Counts are rough orders of magnitude.

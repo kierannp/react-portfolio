@@ -8,7 +8,7 @@ const L = 90
 const R = 740
 const T = 20
 const B = 320
-const MID = 170
+const MID = 150
 const MAX_EXP = 60
 const x = exp => L + ((R - L) * exp) / MAX_EXP
 const ENUM_LIMIT = x(Math.log10(1.66e11)) // GDB-17, the edge of full enumeration
@@ -47,6 +47,46 @@ const Region = ({ x0, y0, x1, y1, fill, title, lines }) => {
   )
 }
 
+// Large space, little data: no prior to learn, so the rules define the space
+// and either nothing (uniform sampling) or a fitness function steers through it.
+const SearchRegion = () => {
+  const cx = (ENUM_LIMIT + R) / 2
+  const colL = ENUM_LIMIT + (R - ENUM_LIMIT) * 0.27
+  const colR = ENUM_LIMIT + (R - ENUM_LIMIT) * 0.71
+  const col = (x, head, items) => (
+    <>
+      <text x={x} y={MID + 76} textAnchor="middle" className="sm-head">
+        {head}
+      </text>
+      <text x={x} y={MID + 94} textAnchor="middle" className="sm-note">
+        {items.map((t, i) => (
+          <tspan key={i} x={x} dy={i === 0 ? 0 : 16}>
+            {t}
+          </tspan>
+        ))}
+      </text>
+    </>
+  )
+  return (
+    <g>
+      <rect x={ENUM_LIMIT} y={MID} width={R - ENUM_LIMIT} height={B - MID} fill="rgba(194,65,12,0.09)" />
+      <text x={cx} y={MID + 28} textAnchor="middle" className="sm-title">
+        Sample or search a rule-defined space
+      </text>
+      <text x={cx} y={MID + 46} textAnchor="middle" className="sm-note">
+        no training data: building blocks and attachment rules define the space
+      </text>
+      {col(colL, "Unguided", ["uniform random sampling", "enumerate a constrained part"])}
+      {col(colR, "Steered by a fitness function", [
+        "random search",
+        "genetic algorithms",
+        "Monte Carlo, simulated annealing",
+      ])}
+      <line x1={(colL + colR) / 2} y1={MID + 62} x2={(colL + colR) / 2} y2={B - 14} className="sm-leader" />
+    </g>
+  )
+}
+
 export default function SpaceMap() {
   return (
     <figure className="widget space-map">
@@ -61,8 +101,10 @@ export default function SpaceMap() {
           <desc id="space-map-desc">
             Small design spaces, up to about 10 to the 11 molecules, can be enumerated in full
             regardless of data. Larger spaces with plenty of training data suit generative
-            models. Larger spaces with little data call for sampling a space defined by
-            building blocks and rules, or enumerating a constrained part of it.
+            models. Larger spaces with little data call for sampling or searching a space
+            defined by building blocks and rules: uniform random sampling, or a search
+            steered by a fitness function such as random search, genetic algorithms or
+            Monte Carlo.
           </desc>
 
           <Region
@@ -82,22 +124,12 @@ export default function SpaceMap() {
             fill="rgba(37,99,235,0.09)"
             title={["Generative model"]}
             lines={[
-              "learns a prior from a large training set;",
-              "samples stay near the data it has seen",
+              "VAEs, diffusion models, chemical language models;",
+              "learns a prior from a large training set,",
+              "so samples stay near the data it has seen",
             ]}
           />
-          <Region
-            x0={ENUM_LIMIT}
-            y0={MID}
-            x1={R}
-            y1={B}
-            fill="rgba(194,65,12,0.09)"
-            title={["Sample a rule-defined space"]}
-            lines={[
-              "building blocks + attachment rules, no training data;",
-              "or enumerate a constrained part of it",
-            ]}
-          />
+          <SearchRegion />
 
           {/* region boundaries */}
           <line x1={ENUM_LIMIT} y1={T} x2={ENUM_LIMIT} y2={B} className="sm-edge" />
