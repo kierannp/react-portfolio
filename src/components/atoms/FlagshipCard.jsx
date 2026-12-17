@@ -113,17 +113,21 @@ const FlagshipCard = ({
               {demo.label}
             </a>
           )}
-          {links.map(link => (
+          {links.map(link => {
+            // Links into this site stay in the same tab; external ones open a new one.
+            const external = !link.url.startsWith("/")
+            return (
             <a
               key={link.url}
               href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
               className="btn"
             >
               {link.label}
             </a>
-          ))}
+            )
+          })}
         </div>
       </div>
     </div>
