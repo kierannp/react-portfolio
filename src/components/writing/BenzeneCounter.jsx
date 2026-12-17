@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react"
 
-// Interactive figure for the Burnside post: every way to put k substituents
+// Interactive figure for the Pólya post: every way to put k substituents
 // on the six positions of a benzene ring, grouped into distinct molecules
 // under the ring's 12 symmetries (6 rotations + 6 reflections, the group D6).
 
@@ -76,7 +76,7 @@ const cycleLengths = perm => {
   return out
 }
 
-// Burnside: colourings fixed by a symmetry = k^(number of cycles).
+// Cycle index with every x_i = k: colourings a symmetry leaves unchanged = k^(cycles).
 const fixedCount = (perm, k) => k ** cycleLengths(perm).length
 
 // Pólya: substitute x_i -> 1 + (k - 1) s^i into the cycle index, i.e. H gets
@@ -145,7 +145,7 @@ export default function BenzeneCounter() {
   const [only, setOnly] = useState(null) // show only molecules with this many substituents
   const list = useMemo(() => orbits(k), [k])
   const terms = useMemo(() => SYMMETRIES.map(s => fixedCount(s.perm, k)), [k])
-  const burnside = terms.reduce((a, b) => a + b, 0) / SYMMETRIES.length
+  const polyaTotal = terms.reduce((a, b) => a + b, 0) / SYMMETRIES.length
   const polya = useMemo(() => polyaBySubstitution(k), [k])
   const brute = useMemo(() => {
     const c = new Array(N + 1).fill(0)
@@ -192,8 +192,8 @@ export default function BenzeneCounter() {
           <span>distinct molecules (brute force)</span>
         </div>
         <div>
-          <strong>{burnside.toLocaleString()}</strong>
-          <span>Burnside: ({terms.join(" + ")}) / 12</span>
+          <strong>{polyaTotal.toLocaleString()}</strong>
+          <span>Pólya, every x<sub>i</sub> = {k}: ({terms.join(" + ")}) / 12</span>
         </div>
       </div>
 

@@ -1,6 +1,6 @@
 ---
-title: "Counting molecules once: Burnside, Pólya and a benzene ring"
-description: "Generative models sample chemical space; for bounded design problems you can enumerate it exactly, each molecule once. Burnside's lemma and Pólya's enumeration theorem, worked through on a benzene ring, show how."
+title: "Counting molecules once: Pólya's theorem on a benzene ring"
+description: "Generative models sample chemical space; for bounded design problems you can enumerate it exactly, each molecule once. Pólya's enumeration theorem, worked through on a benzene ring, shows how."
 date: 2026-12-16
 tags: [group theory, cheminformatics, Grouper]
 draft: true
@@ -105,93 +105,83 @@ these 12 moves.
 So the question becomes: how many orbits does $D_6$ split the $k^6$
 labellings into?
 
-## Burnside's lemma
+## Why not divide by 12?
 
-You can't just divide $k^6$ by 12. Some labellings look the same after a
-symmetry is applied, so their orbits are smaller than 12. Benzene itself
-(all H) is unchanged by every symmetry, and its orbit has size 1.
+Each molecule corresponds to at most 12 labellings, so you might try
+$k^6 / 12$. It doesn't work ($64/12$ isn't even a whole number), because
+some labellings look the same after a symmetry is applied and correspond to
+fewer than 12. Benzene itself (all H) is unchanged by every symmetry: one
+labelling, one molecule.
 
-Burnside's lemma handles this by counting fixed points instead of orbits.
-For a group $G$ acting on a set $X$,
+The way through is to look at what each symmetry does to the positions. A
+symmetry shuffles the six positions in cycles. The 60° rotation sends every
+position to the next, one cycle of length 6; the 180° rotation swaps
+opposite positions, three cycles of length 2. A labelling is left unchanged
+by a symmetry exactly when every position in a cycle carries the same
+substituent.
 
-$$
-|X / G| \;=\; \frac{1}{|G|} \sum_{g \in G} |X^g|,
-$$
-
-where $X^g$ is the set of labellings left unchanged by the symmetry $g$. In
-words: **the number of distinct molecules is the average number of
-labellings each symmetry fixes.**
-
-Counting fixed labellings is easy. A symmetry permutes the six positions
-into cycles, and a labelling is fixed exactly when every position in a cycle
-carries the same substituent. A symmetry with $c$ cycles fixes $k^c$
-labellings:
-
-| Symmetry | How many | Cycles | Fixed labellings |
+| Symmetry | How many | Cycle lengths | Term |
 | --- | --- | --- | --- |
-| identity | 1 | 6 | $k^6$ |
-| rotate 60° or 300° | 2 | 1 | $k$ |
-| rotate 120° or 240° | 2 | 2 | $k^2$ |
-| rotate 180° | 1 | 3 | $k^3$ |
-| reflect through two carbons | 3 | 4 | $k^4$ |
-| reflect through two bonds | 3 | 3 | $k^3$ |
+| identity | 1 | 1, 1, 1, 1, 1, 1 | $x_1^6$ |
+| rotate 60° or 300° | 2 | 6 | $x_6$ |
+| rotate 120° or 240° | 2 | 3, 3 | $x_3^2$ |
+| rotate 180° | 1 | 2, 2, 2 | $x_2^3$ |
+| reflect through two carbons | 3 | 1, 1, 2, 2 | $x_1^2 x_2^2$ |
+| reflect through two bonds | 3 | 2, 2, 2 | $x_2^3$ |
 
-Averaging over all 12,
-
-$$
-N(k) = \frac{k^6 + 3k^4 + 4k^3 + 2k^2 + 2k}{12}.
-$$
-
-For $k = 2$: $(64 + 48 + 32 + 8 + 4)/12 = 13$. That matches the chemistry:
-benzene, one monosubstituted ring, three disubstituted (ortho, meta, para),
-three trisubstituted, three tetrasubstituted, and one each with five and six
-substituents, for $1 + 1 + 3 + 3 + 3 + 1 + 1 = 13$.
+The last column writes each symmetry's cycles as a product, with a cycle of
+length $i$ becoming the variable $x_i$.
 
 ## Pólya's enumeration theorem
 
-Burnside gives the total. Often you want more than that: how many of the 13
-carry exactly two substituents? Above we listed them by hand. Pólya's
-enumeration theorem, which he developed in 1937 for counting chemical
-compounds,[^polya] produces every such count at once.
-
-Start from the same table, but instead of turning each symmetry into a
-number, record the lengths of its cycles: a cycle of length $i$ becomes the
-variable $x_i$. The identity has six cycles of length 1, so it becomes
-$x_1^6$; a 60° rotation is one cycle of length 6, $x_6$; and so on. Averaging
-over the group gives its *cycle index*:
+Averaging those terms over all 12 symmetries gives the *cycle index* of the
+group:
 
 $$
 Z(D_6) = \frac{1}{12}\left(x_1^6 + 3x_1^2x_2^2 + 4x_2^3 + 2x_3^2 + 2x_6\right).
 $$
 
-Pólya's theorem says: substitute $x_i \to H^i + X^i$, where $H$ and $X$ are
-formal variables standing for the two choices, and expand. The coefficient
-of $H^{6-j}X^j$ is the number of distinct molecules with exactly $j$
-substituents:
+Pólya's enumeration theorem, which he developed in 1937 for counting
+chemical compounds,[^polya] says what to do with it: substitute
+$x_i \to H^i + X^i$, where $H$ and $X$ are formal variables standing for the
+two choices, and expand. The coefficient of $H^{6-j}X^j$ is the number of
+distinct molecules with exactly $j$ substituents:
 
 $$
 H^6 + H^5X + 3H^4X^2 + 3H^3X^3 + 3H^2X^4 + HX^5 + X^6.
 $$
 
-That is the 1, 1, 3, 3, 3, 1, 1 from above, without listing anything. The
-reason it works is the same as before: a labelling fixed by a symmetry must
-be constant on each cycle, so a cycle of length $i$ holds either $i$
-hydrogens or $i$ X's, which is exactly what $H^i + X^i$ records.
+The substitution follows from the cycle rule above: a labelling a symmetry
+leaves unchanged holds the same thing all the way round each cycle, so a
+cycle of length $i$ contributes either $i$ hydrogens or $i$ X's, which is
+exactly what $H^i + X^i$ records. Averaging over the group then counts each
+molecule once.
 
-Setting $H = X = 1$ turns every $x_i$ into 2, and the cycle index collapses
-to Burnside's count of 13. Burnside's lemma is Pólya's theorem with the
-bookkeeping switched off. More substituent types just mean more variables:
-$x_i \to H^i + X^i + Y^i$ counts the molecules for every combination of H,
-X and Y in a single expansion.
+The coefficients match the chemistry: benzene, one monosubstituted ring,
+three disubstituted (ortho, meta, para), three trisubstituted, three
+tetrasubstituted, and one each with five and six substituents. Their sum is
+the total, which you get directly by setting $H = X = 1$. That gives
+$1 + 1 + 3 + 3 + 3 + 1 + 1 = 13$.
+
+With $k$ choices per position, every $x_i$ becomes $k$ and the total is
+
+$$
+N(k) = \frac{k^6 + 3k^4 + 4k^3 + 2k^2 + 2k}{12},
+$$
+
+which gives 92 for $k = 3$ and 430 for $k = 4$. To count by composition
+instead, add a variable per substituent: $x_i \to H^i + X^i + Y^i$ counts
+the molecules for every combination of H, X and Y in a single expansion.
 
 ## Try it
 
 The figure below enumerates all $k^6$ labellings by brute force, groups them
-into orbits, and checks the total against Burnside's formula and the
-breakdown by number of substituents against Pólya's polynomial. Click a
-column to show only those molecules, or a molecule to see its orbit. The orbit size times the number of symmetries
-that fix the pattern is always 12; that's the orbit–stabiliser theorem, and
-it's why the averaging works.
+into orbits, and checks both the total and the breakdown by number of
+substituents against Pólya's theorem. Click a column to show only those
+molecules, or a molecule to see every labelling that collapses onto it. The
+number of those labellings times the number of symmetries that leave the
+pattern unchanged is always 12 (the orbit–stabiliser theorem), which is why
+averaging over the group counts each molecule exactly once.
 
 <BenzeneCounter client:visible />
 
