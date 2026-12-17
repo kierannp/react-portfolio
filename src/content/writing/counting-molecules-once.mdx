@@ -270,8 +270,9 @@ labellings, which stops being an option quickly.
 ## Sampling with symmetry
 
 Past roughly $10^{11}$ molecules, enumeration stops being an option and you
-sample instead. Symmetry matters just as much there, because it decides what
-your sampler is actually uniform over.
+sample instead. What you want from a sampler is an efficient, unbiased
+dataset: few wasted draws, and every molecule in the space equally likely to
+appear. Symmetry decides both.
 
 The obvious sampler draws a labelling at random, putting a random
 substituent on every position, and reports the molecule it describes. Every
@@ -295,6 +296,18 @@ and X, benzene itself is fixed by all 12 symmetries and turns up with
 probability $1/64$; 1,2,4-trisubstituted benzene is fixed only by the
 identity and turns up $12/64$ of the time. That is twelve times as often,
 though each is one molecule.
+
+The direction is easy to get backwards. A molecule is reached by as many
+routes as there are labellings in its orbit, so it is the *asymmetric*
+molecules that have many ways to be generated and get oversampled; the
+symmetric ones have few routes and are undersampled. What symmetry does
+create in abundance is redundant work. A symmetric building block offers
+many equivalent places to attach something (all six positions of benzene
+give the same C₆H₅X), so a sampler that ignores symmetry keeps rebuilding
+molecules it has already built. Those are two separate costs: the redundant
+routes waste draws, which is an efficiency problem, and the uneven route
+counts skew the frequencies, which is a bias. Symmetry-aware sampling
+removes both.
 
 Removing duplicates doesn't fix this. Canonicalising each sample and keeping
 only new molecules gives a set without repeats, but which molecules a finite
@@ -363,14 +376,22 @@ generate vertex colourings up to those symmetries, so every molecule in an
 enumerated chemical space appears once. The ring above is the smallest
 interesting case of the same idea.
 
-So step 0 doesn't have to be a choice between enumeration and a generative
-model. When the space is small enough, enumerate it and get every candidate
-exactly once. When it isn't, sample it, but sample over molecules rather
-than labellings, using the same symmetry you would have used to enumerate.
-Neither needs training data, which is exactly where they earn their place:
-chemistry with no database behind it. Where a large database does exist, a
-generative model is a reasonable step 0, and a symmetry-aware sample of the
-same space is a good way to check what it is missing.
+Every screening study has to answer one question about step 0: what
+distribution are the candidates drawn from, and does it cover the space you
+care about? Symmetry-aware methods answer it exactly. Enumeration gives every
+candidate once; symmetry-aware sampling gives every molecule the same chance,
+without redundant draws. Either way the space is defined by rules you wrote
+down, so no training data is needed and nothing the rules allow is out of
+reach.
+
+A generative model answers the same question only empirically. Its
+distribution is learned from data, stays close to that data, and has to be
+checked after the fact. What it offers in return is steering: candidates
+pulled toward a target property, which can be worth a lot where a large,
+relevant database exists. So the two aren't rivals. Where data is scarce,
+symmetry is how you build step 0. Where data is plentiful, a symmetry-aware
+sample of the same space is the natural baseline for a generative model, and
+the clearest way to see what it is missing.
 
 [^cayley]: A. Cayley, "On the mathematical theory of isomers", *Philosophical Magazine* **47**, 444–447 (1874).
 
