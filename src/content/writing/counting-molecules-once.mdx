@@ -9,6 +9,7 @@ draft: true
 import BenzeneCounter from "../../components/writing/BenzeneCounter.jsx"
 import ScreeningWorkflow from "../../components/writing/ScreeningWorkflow.jsx"
 import SpaceMap from "../../components/writing/SpaceMap.jsx"
+import BenzeneForms from "../../components/writing/BenzeneForms.jsx"
 
 Most computational screening studies have the same shape. You propose
 candidate molecules, filter them with cheap checks, spend expensive
@@ -70,6 +71,17 @@ place to see how enumeration works. What makes it possible is symmetry.
 
 Put a hydrogen or a substituent X on each of the six carbons of a benzene
 ring. How many different molecules can you make?
+
+Before counting, notice what gets left out. Chemists rarely draw
+hydrogens: in a skeletal formula every valence not used by a drawn bond is
+filled with H, so the hydrogens carry no information. Counting works the
+same way. Cayley did it in 1874, counting alkane isomers on carbon skeletons
+with the hydrogens stripped off,[^cayley] and modern enumerations still do:
+GDB-17 counts molecules of up to 17 *heavy* atoms and adds the hydrogens
+afterwards.[^gdb17] Here that leaves six positions, each either unsubstituted
+(H) or substituted (X).
+
+<BenzeneForms />
 
 Each position has two choices, so the obvious answer is $2^6 = 64$. It's
 wrong. Rotate C₆H₅X by 60° and you get the same molecule with X on a different
@@ -135,6 +147,12 @@ benzene, one monosubstituted ring, three disubstituted (ortho, meta, para),
 three trisubstituted, three tetrasubstituted, and one each with five and six
 substituents, for $1 + 1 + 3 + 3 + 3 + 1 + 1 = 13$.
 
+This bookkeeping, a sum over symmetries of $k$ raised to the number of
+cycles, is a special case of Pólya's enumeration theorem, which he developed
+in 1937 for counting chemical compounds.[^polya] His full version also
+tracks *which* substituents appear, so it can count, say, the dichloro
+isomers separately from the trichloro ones in a single calculation.
+
 ## Try it
 
 The figure below enumerates all $k^6$ labellings by brute force, groups them
@@ -178,7 +196,7 @@ a graph of functional groups, doesn't: you first have to find its
 automorphisms, and then enumerate labellings so that each orbit is produced
 exactly once, without generating the duplicates and throwing them away.
 
-That is what [Grouper](/grouper-demo/) does. It uses
+That is what Grouper does ([try it here](/grouper-demo/)).[^grouper] It uses
 [nauty](https://pallini.di.uniroma1.it/) to compute graph symmetries and to
 generate vertex colourings up to those symmetries, so every molecule in an
 enumerated chemical space appears once. The ring above is the smallest
@@ -191,3 +209,11 @@ can: a complete, duplicate-free reference set. You can score it, filter it,
 train on it, or use it to check what a generative model is actually
 covering. And for chemistry with too little data to learn a prior from, it
 may be the only systematic way to explore at all.
+
+[^cayley]: A. Cayley, "On the mathematical theory of isomers", *Philosophical Magazine* **47**, 444–447 (1874).
+
+[^gdb17]: L. Ruddigkeit, R. van Deursen, L. C. Blum and J.-L. Reymond, "Enumeration of 166 billion organic small molecules in the chemical universe database GDB-17", *Journal of Chemical Information and Modeling* **52**, 2864–2875 (2012). [doi:10.1021/ci300415d](https://doi.org/10.1021/ci300415d)
+
+[^polya]: G. Pólya, "Kombinatorische Anzahlbestimmungen für Gruppen, Graphen und chemische Verbindungen", *Acta Mathematica* **68**, 145–254 (1937). [doi:10.1007/BF02546665](https://doi.org/10.1007/BF02546665). English translation with commentary: G. Pólya and R. C. Read, *Combinatorial Enumeration of Groups, Graphs, and Chemical Compounds* (Springer, 1987).
+
+[^grouper]: K. Nehil-Puleo et al., "Grouper: Symmetry-Aware Functional-Group Graph Representations for Generative Exploration of Chemical Space", *npj Computational Materials* (2026). [Article](https://www.nature.com/articles/s41524-026-02263-y)

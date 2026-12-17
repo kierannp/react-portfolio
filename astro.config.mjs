@@ -20,6 +20,8 @@ export default defineConfig({
   markdown: {
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex],
+    // [^1] footnotes are used for citations, so label the list accordingly.
+    remarkRehype: { footnoteLabel: "References" },
     shikiConfig: { theme: "github-light" },
   },
   vite: {

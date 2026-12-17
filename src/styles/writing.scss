@@ -536,3 +536,80 @@ $prose-width: 70ch;
   font-weight: 700;
   fill: #111;
 }
+
+// BenzeneForms figure
+.benzene-forms {
+  svg {
+    display: block;
+    width: 100%;
+    min-width: 560px;
+    height: auto;
+  }
+  .bf-bond {
+    stroke: #111;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .bf-h {
+    stroke: #9ca3af;
+  }
+  .bf-atom {
+    font-size: 15px;
+    font-weight: 700;
+    fill: #111;
+  }
+  .bf-h-label {
+    fill: #6b7280;
+  }
+  .bf-frame {
+    fill: none;
+    stroke: #6b7280;
+    stroke-width: 2;
+  }
+  .bf-pos {
+    fill: #fff;
+    stroke: #111;
+    stroke-width: 1.5;
+  }
+  .bf-arrow {
+    fill: none;
+    stroke: #6b7280;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .bf-label {
+    font-size: 13px;
+    font-weight: 600;
+    fill: #111;
+  }
+}
+
+.benzene-forms .bf-atom-bg {
+  fill: #fafafa;
+}
+
+// [^n] footnotes, used as the post's reference list
+.prose .footnotes {
+  margin-top: 3em;
+  padding-top: 1.5em;
+  border-top: 1px solid $border-soft;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #44474d;
+
+  h2 {
+    font-size: 1.1rem;
+    margin: 0 0 0.8em;
+    color: #111;
+  }
+  ol {
+    padding-left: 1.4em;
+  }
+  li {
+    margin-bottom: 0.6em;
+  }
+  p {
+    margin: 0;
+  }
+}
