@@ -370,3 +370,163 @@ $prose-width: 70ch;
     margin-top: 12px;
   }
 }
+
+// ScreeningWorkflow figure
+.flow {
+  .flow-stages {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    counter-reset: none;
+    @include media("<tablet") {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    li {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid $border-soft;
+      border-radius: $radius-btn;
+      padding: 12px;
+      font-size: 14px;
+      line-height: 1.45;
+
+      // arrow to the next stage
+      &:not(:last-child)::after {
+        content: "→";
+        position: absolute;
+        right: -18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6b7280;
+        font-size: 16px;
+        @include media("<tablet") {
+          content: "↓";
+          right: auto;
+          left: 50%;
+          top: auto;
+          bottom: -24px;
+          transform: translateX(-50%);
+        }
+      }
+
+      &.is-key {
+        border: 2px solid #c2410c;
+        background: #fff7ed;
+      }
+    }
+
+    strong {
+      font-family: "Montserrat";
+      font-size: 16px;
+    }
+  }
+
+  .flow-step {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #6b7280;
+  }
+  .is-key .flow-step {
+    color: #c2410c;
+  }
+
+  .flow-what {
+    color: #44474d;
+    flex: 1;
+  }
+
+  .flow-count {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .flow-bar {
+    display: block;
+    height: 6px;
+    border-radius: 3px;
+    background: #111;
+  }
+  .is-key .flow-bar {
+    background: #c2410c;
+  }
+
+  .flow-loop {
+    margin: 16px 0 0;
+    font-size: 14px;
+    color: #44474d;
+  }
+}
+
+// SpaceMap figure
+.space-map {
+  .space-map-scroll {
+    overflow-x: auto;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    min-width: 620px;
+    height: auto;
+  }
+
+  .sm-title {
+    font-family: "Montserrat";
+    font-size: 16px;
+    font-weight: 700;
+    fill: #111;
+  }
+  .sm-note {
+    font-size: 12.5px;
+    fill: #44474d;
+  }
+  .sm-tick,
+  .sm-mark {
+    font-size: 12px;
+    fill: #44474d;
+  }
+  .sm-label {
+    font-size: 13px;
+    font-weight: 600;
+    fill: #111;
+  }
+  .sm-axis {
+    stroke: #111;
+    stroke-width: 1.2;
+  }
+  .sm-edge {
+    stroke: #6b7280;
+    stroke-width: 1.2;
+    stroke-dasharray: 5 4;
+  }
+  .sm-leader {
+    stroke: #9ca3af;
+    stroke-width: 1;
+  }
+  .sm-dot {
+    fill: #111;
+  }
+}
+
+.space-map-hint {
+  display: none;
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #6b7076;
+  @include media("<tablet") {
+    display: block;
+  }
+}

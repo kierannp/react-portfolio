@@ -7,8 +7,22 @@ draft: true
 ---
 
 import BenzeneCounter from "../../components/writing/BenzeneCounter.jsx"
+import ScreeningWorkflow from "../../components/writing/ScreeningWorkflow.jsx"
+import SpaceMap from "../../components/writing/SpaceMap.jsx"
 
-Generative models are the default answer to molecular design right now.
+Most computational screening studies have the same shape. You propose
+candidate molecules, filter them with cheap checks, spend expensive
+simulation on the survivors, and analyse the results to choose a handful for
+the lab.
+
+<ScreeningWorkflow />
+
+The step that gets the least attention is the first one. Every later step
+only ranks what it is given: a molecule that is never generated is never
+simulated, never analysed and never made. Whatever produces the candidates
+sets the ceiling on what the whole study can find.
+
+Generative models are the default answer to that first step right now.
 Train a VAE, a diffusion model or a language model on a large set of
 molecules, sample from it, and you get plausible new structures in seconds.
 I've built models like these, and they earn their place: when a space is
@@ -19,7 +33,8 @@ They have two limits that matter for discovery, though. The first is their
 prior. A generative model learns the distribution of its training set, and
 its samples stay close to it: "novel" usually means a neighbour of something
 already known. That works inside well-mapped chemistry, like drug-like
-molecules, where databases run to tens of millions of compounds. It breaks
+molecules, where public databases hold over a hundred million known
+compounds. It breaks
 down when you study molecules that have no good database to learn from: a
 new polymer family, unusual ion pairs, combinations of functional groups
 nobody has made yet. With a few hundred examples, or none, there is no prior
@@ -37,8 +52,15 @@ Every molecule that satisfies the rules is produced, whether or not anything
 like it has ever been made, and each one is produced exactly once. For many
 practical design problems (a fixed scaffold, a handful of building blocks, a
 bounded size) that is computable, without generating candidates and throwing
-away the duplicates. What makes it possible is symmetry, and the smallest
-place to see it is a benzene ring.
+away the duplicates.
+
+Which approach fits depends mostly on two things: how big the space is, and
+how much data there is to learn from.
+
+<SpaceMap />
+
+A benzene ring sits at the far left of that map, which makes it the easiest
+place to see how enumeration works. What makes it possible is symmetry.
 
 ## Six positions, two choices
 
