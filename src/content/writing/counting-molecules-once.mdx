@@ -15,18 +15,30 @@ I've built models like these, and they earn their place: when a space is
 astronomically large, or when you want candidates steered toward a target
 property, learning a distribution is often the only practical way in.
 
-But they also get used for questions that don't need them. A generative
-model *samples*. It can't tell you whether it has missed a molecule, and it
-will often propose the same one many times, which is why the standard
-benchmarks report validity, uniqueness and novelty next to everything else.
-If the question is "what are all the molecules I can build from these
-pieces?", a sample is the wrong kind of answer.
+They have two limits that matter for discovery, though. The first is their
+prior. A generative model learns the distribution of its training set, and
+its samples stay close to it: "novel" usually means a neighbour of something
+already known. That works inside well-mapped chemistry, like drug-like
+molecules, where databases run to tens of millions of compounds. It breaks
+down when you study molecules that have no good database to learn from: a
+new polymer family, unusual ion pairs, combinations of functional groups
+nobody has made yet. With a few hundred examples, or none, there is no prior
+to learn, and nothing for the model to extrapolate from.
 
-For many practical design problems (a fixed scaffold, a handful of building
-blocks, a bounded size) that question has an exact answer, and you can
-compute it: not by generating candidates and throwing away the duplicates,
-but by enumerating each molecule exactly once. What makes that possible is
-symmetry, and the smallest place to see it is a benzene ring.
+The second is that a generative model *samples*. It can't tell you whether
+it has missed a molecule, and it will often propose the same one many times,
+which is why the standard benchmarks report validity, uniqueness and novelty
+next to everything else. If the question is "what are all the molecules I
+can build from these pieces?", a sample is the wrong kind of answer.
+
+Enumeration avoids both problems. It doesn't learn a prior from data; you
+state one: these building blocks, these attachment rules, this size limit.
+Every molecule that satisfies the rules is produced, whether or not anything
+like it has ever been made, and each one is produced exactly once. For many
+practical design problems (a fixed scaffold, a handful of building blocks, a
+bounded size) that is computable, without generating candidates and throwing
+away the duplicates. What makes it possible is symmetry, and the smallest
+place to see it is a benzene ring.
 
 ## Six positions, two choices
 
@@ -151,4 +163,5 @@ combinatorially, and past a certain size sampling is the only option left.
 But where a space can be enumerated, doing so gives you something no sampler
 can: a complete, duplicate-free reference set. You can score it, filter it,
 train on it, or use it to check what a generative model is actually
-covering.
+covering. And for chemistry with too little data to learn a prior from, it
+may be the only systematic way to explore at all.
