@@ -22,7 +22,7 @@ const GrouperDemoPage = () => {
         title="Grouper interactive demo"
         path="/grouper-demo/"
         image="/grouper-demo-preview.png"
-        description="Try Grouper in the browser: fragment molecules into functional groups, exhaustively enumerate chemical spaces, and sample new molecules, with CSV/SDF/JSON downloads."
+        description="Try Grouper in the browser: fragment molecules into functional groups, exhaustively enumerate chemical spaces, sample new molecules, and swap any position on a molecule for every group that fits there, with CSV/SDF/JSON downloads."
       />
       <div className="demo-page">
         <header className="demo-header">
@@ -46,8 +46,10 @@ const GrouperDemoPage = () => {
             graph symmetry to generate each molecule exactly once. Below is the
             real library running on a small server: fragment a molecule with a
             group-contribution library, enumerate every molecule you can build
-            from a handful of groups, or sample new ones at random. Every result
-            can be downloaded as CSV, SDF or Grouper JSON.
+            from a handful of groups, sample new ones at random, or pick a
+            position on a molecule and see every group that could sit there
+            instead. Every result can be downloaded as CSV, SDF or Grouper
+            JSON.
           </p>
           <p className="demo-links">
             <a

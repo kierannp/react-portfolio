@@ -9,10 +9,39 @@ symmetry-aware functional-group graph library described in
 | Fragment a molecule | SMILES → group graph using the UNIFAC, Joback or SAFT-γ Mie library, with atoms coloured by group | Grouper JSON, CSV, SVG |
 | Enumerate a chemical space | Every distinct molecule built from *n* chosen groups (`exhaustive_generate`) | CSV, SDF, Grouper JSON |
 | Random sampling | Distinct molecules drawn at random from a group set | CSV, SDF, Grouper JSON |
+| Substitute at a hotspot | Click a position on a molecule and get every replacement that could sit there — one group or a connected fragment of up to three — keeping the bonds the old group carried | CSV, SDF, Grouper JSON |
 
 Requests are capped (≤ 6 groups per molecule for enumeration, ≤ 250k coloured
-graphs, ≤ 200 samples) so the shared CPU stays responsive. Run Grouper locally
-for anything bigger.
+graphs, ≤ 200 samples, ≤ 40 heavy atoms per scaffold) so the shared CPU stays
+responsive. Run Grouper locally for anything bigger.
+
+## How the substitution tab works
+
+The scaffold is fragmented into a port graph, so "what else could sit here?"
+becomes a graph edit: drop the chosen node, then re-attach its neighbours to
+the ports of whatever replaces it. `Group.possible_attachments(k)` supplies the
+symmetry-distinct ways a group can take *k* bonds, which keeps ortho/meta/para
+apart without listing any of them twice; candidates that fail to lower to a
+valid molecule (an aliphatic group on an aromatic ring bond, say) are dropped,
+as are swaps that reproduce the scaffold. **Exact fit** offers only
+replacements whose ports exactly cover the bonds they must satisfy; **allow
+spare ports** also admits larger ones, whose leftover ports lower to hydrogen.
+
+The replacement can be **1–3 groups**. Above one, the search enumerates every
+connected shape on that many nodes (`_connected_edge_sets`), every way of
+distributing the hotspot's old bonds across them, and every port assignment —
+so a two-group fragment at a two-bond hotspot yields linkers (`-CH2-O-`
+inserted into a chain) as well as branches. Results are deduplicated on
+canonical SMILES, which absorbs the symmetry the port enumeration doesn't.
+
+Work is capped at `MAX_MUTATE_BUILDS` (20,000 graph builds, roughly 4s) and the
+result says when a search was cut short. The whole library is fine for one or
+two groups (≈0.1–1s); three needs the **Build replacements from** picker to
+narrow the pool, and a live hint estimates the search width before you run it.
+
+Not every molecule/library pair works: a few fragment but don't rebuild into a
+complete structure (a port stays open and shows up as `*`). The tab detects
+that when the scaffold loads and asks for a different library.
 
 ## Run locally
 
