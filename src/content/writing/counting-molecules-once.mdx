@@ -10,6 +10,7 @@ import BenzeneCounter from "../../components/writing/BenzeneCounter.jsx"
 import ScreeningWorkflow from "../../components/writing/ScreeningWorkflow.jsx"
 import SpaceMap from "../../components/writing/SpaceMap.jsx"
 import BenzeneForms from "../../components/writing/BenzeneForms.jsx"
+import CycleExamples from "../../components/writing/CycleExamples.jsx"
 
 Most computational screening studies have the same shape. You propose
 candidate molecules, filter them with cheap checks, spend expensive
@@ -104,9 +105,42 @@ length $i$ contributes $w(r)^i$ for whichever label $r$ it holds; summing
 over the possible labels gives the $i$-th power sum. Averaging over the
 group then counts each orbit exactly once.
 
-Pólya developed the theorem in 1937 for counting chemical compounds. Using
-it takes three ingredients: the positions, their symmetry group and the
-labels. A benzene ring supplies all three.
+## Cycles, by example
+
+Everything in the theorem runs through cycles, so it's worth being concrete
+about them. A symmetry is a permutation $\sigma$: a rule that sends each
+position to a position. Follow any position under repeated application,
+$v \to \sigma(v) \to \sigma(\sigma(v)) \to \cdots$, and you eventually
+come back to where you started; the positions visited form one cycle. Cycle
+notation lists them in order, so $\sigma = (1\;2\;3\;4)$ means
+$1 \to 2 \to 3 \to 4 \to 1$, and a position that doesn't move is a cycle
+of length 1, written $(1)$.
+
+Symmetries can be described in two settings. In Cartesian space a symmetry
+is a rigid motion, a rotation or reflection given by a matrix acting on
+coordinates, that maps a shape onto itself. On a graph only connectivity
+counts: a permutation $\sigma$ of the vertices is a symmetry, an
+*automorphism*, when
+
+$$
+\{u, v\} \in E \iff \{\sigma(u), \sigma(v)\} \in E,
+$$
+
+that is, when it sends edges to edges and non-edges to non-edges. Every
+symmetry of a drawing is also an automorphism of the graph, but not the
+other way round.
+
+<CycleExamples />
+
+The third example is the one that matters for molecules. For counting
+constitutional isomers, a molecule's symmetries are the automorphisms of its
+graph, whatever its geometry looks like, and those are what the cycle index
+is built from. For a hexagon they are easy to read off a drawing; for a
+large molecular graph they are not, which is why enumeration codes compute
+them with tools like nauty.
+
+Using the theorem, then, takes three ingredients: the positions, their
+symmetry group and the labels. A benzene ring supplies all three.
 
 ## Six positions, two choices
 
